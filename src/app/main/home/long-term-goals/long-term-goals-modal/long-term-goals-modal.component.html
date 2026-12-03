@@ -1,7 +1,7 @@
 <div class="long-term-goals-modal-container">
   <header class="modal-header">
-      <h2 class="title">Long-term Goals</h2>
-      <p class="subtitle">Plan your future</p>
+    <h2 class="title">Long-term Goals</h2>
+    <p class="subtitle">Plan your future</p>
 
     <button
       class="close-button"
@@ -13,24 +13,22 @@
     </button>
   </header>
 
-  <!-- TODO (4/5): give each textarea an accessible name tied to its "1 year" / "5 year" heading, and line up the header's indentation -->
   <section class="goal-section">
-    <h3>1 year</h3>
+    <h3 class="goal-title" id="one-year-goal-header">1 year</h3>
     <div class="goal-value">
-      <textarea [(ngModel)]="oneYearGoal"></textarea>
-     
+      <textarea class="goal-input" aria-labelledby="one-year-goal-header" [(ngModel)]="oneYearGoal"></textarea>
     </div>
   </section>
 
   <section class="goal-section">
-    <h3>5 year</h3>
+    <h3 class="goal-title" id="five-year-goal-header">5 year</h3>
     <div class="goal-value">
-       <textarea [(ngModel)]="fiveYearGoal"> </textarea>
+      <textarea class="goal-input" aria-labelledby="five-year-goal-header" [(ngModel)]="fiveYearGoal"></textarea>
     </div>
   </section>
 
   <div class="modal-actions">
-    <button class="save-button" (click)="onSave()" type="button" [disabled]="isSaveDisabled()">
+    <button class="save-button" (click)="onSave()" type="button" [disabled]="isSaveDisabled() || loading()">
       Save
     </button>
   </div>
