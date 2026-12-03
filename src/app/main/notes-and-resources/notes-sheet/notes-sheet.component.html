@@ -1,3 +1,33 @@
 <div class="notes-sheet-container">
-  notes-sheet works!
+  <!-- TODO (3/5): fix notesInput reference, align label for/id attributes, unify note-textarea class, and bind 1-year and 5-year goal text in headings -->
+  @if (isLongTermGoal(goal())) {
+  <!--Overall notes for the long term goals.-->
+  <section class="note-section">
+    <label class="note-label" for="overall-notes">Long-term Notes</label>
+    <textarea id="overall-notes" class="notes-textarea" rows="5" placeholder="Enter general notes..."
+      [value]="overallNotes()" (blur)="onSaveNotes(notesInput.value)" #overallNotesInput></textarea>
+    <!-- the "value" indicator shows the default starting value when editing the overall goals field
+       it uses the .ts defined function to fetch the currently existing goals and display it. -->
+
+  </section>
+
+  <section class="note-section">
+    <label class="note-label" for="oneYear-notes">One Year Goals</label>
+    <textarea id="one-year-notes" class="note-textarea" rows="5" placeholder="Write notes for your 1-year goal..."
+      [value]="oneYearNotes()" (blur)="onSaveNotes(oneYearInput.value, 'oneYearNotes')" #oneYearInput></textarea>
+  </section>
+
+  <section class="note-section">
+    <label class="note-label" for="five-year-notes">5-Year Goal Notes</label>
+    <textarea id="five-year-notes" class="note-textarea" rows="5" placeholder="Write notes for your 5-year goal..."
+      [value]="fiveYearNotes()" (blur)="onSaveNotes(fiveYearInput.value, 'fiveYearNotes')" #fiveYearInput></textarea>
+  </section>
+  } @else {
+  <section class="note-section">
+    <label class="note-label" for="quarterly-notes">Notes</label>
+    <textarea id="quarterly-notes" class="note-textarea quarterly-textarea" rows="14"
+      placeholder="Write your notes here..." [value]="overallNotes()" (blur)="onSaveNotes(quarterlyInput.value)"
+      #quarterlyInput></textarea>
+  </section>
+  }
 </div>

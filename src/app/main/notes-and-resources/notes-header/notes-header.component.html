@@ -1,3 +1,22 @@
 <div class="notes-header-container">
-  notes-header works!
+  <!-- TODO (1/5): remove the 1-year and 5-year blocks and display "Notes and resources", the subtitle ("For long-term goals" or quarterlyTitle()), and a close button calling onClose() -->
+  <div class="header-text">
+    <h1 class="header-title">Notes and resources</h1>
+
+    @if (isLongTerm()) {
+    <p class="header-subtitle">For long-term goals</p>
+
+    } @else {
+    <p class="header-subtitle">{{ quarterlyTitle() }}</p>
+    }
+  </div>
+
+  <button type="button" class="close-button" aria-label="Close notes and resources" (click)="onClose()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+
+  </button>
 </div>

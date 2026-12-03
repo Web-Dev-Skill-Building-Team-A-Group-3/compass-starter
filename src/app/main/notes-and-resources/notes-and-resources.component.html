@@ -1,13 +1,14 @@
 <div class="notes-and-resources-container">
-  notes-and-resources works!
-  <!--
-  Some psuedocode logic to think through...
-
-  if route parameter value is the id for a long term goal (use selectEntity)!:
-    show long term goal version of ui
-  else route parameter value is the id for a quarterly goal: 
-    show quarterly goal version of ui
-  else:
-    maybe you shouldn't be here... and show an error if so.
-  -->
+  <!-- TODO (1/5): bind the (close) output on app-notes-header to the parent navigation handler -->
+  @if (longTermGoal(); as goal) {
+  <app-notes-header [goal]="goal" />
+  <app-notes-sheet [goal]="goal" />
+  } @else if (quarterlyTermGoal(); as goal) {
+  <app-notes-header [goal]="goal" />
+  <app-notes-sheet [goal]="goal" />
+  } @else {
+  <div class="error-message-render">
+    <strong>Goal not found. Please double check your URL or return back to the main page.</strong>
+  </div>
+  }
 </div>
