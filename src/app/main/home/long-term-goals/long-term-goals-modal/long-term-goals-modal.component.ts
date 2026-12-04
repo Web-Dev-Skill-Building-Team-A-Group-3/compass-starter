@@ -4,6 +4,8 @@ import { User } from 'src/app/core/store/user/user.model';
 import { AuthStore } from 'src/app/core/store/auth/auth.store';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-long-term-goals-modal',
@@ -12,7 +14,10 @@ import { FormsModule } from '@angular/forms';
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: LongTermGoalsModalAnimations,
   standalone: true,
-  imports: [FormsModule,
+  imports: [
+  FormsModule,
+  MatIconModule,
+  MatButtonModule
   ],
 })
 export class LongTermGoalsModalComponent {
@@ -40,6 +45,12 @@ export class LongTermGoalsModalComponent {
     const fiveYear = this.fiveYearGoal().trim();
     return oneYear === '' || fiveYear === '';
   });
+
+  isEdited = computed(() => {
+    return((this.data.longTermGoal?.oneYear ?? '') !== this.oneYearGoal().trim() 
+    || (this.data.longTermGoal?.fiveYear ?? '') !== this.fiveYearGoal().trim())
+  });
+
   // --------------- EVENT HANDLING ----------------------
   async onSave(): Promise<void> {
     if (this.isSaveDisabled()) return;

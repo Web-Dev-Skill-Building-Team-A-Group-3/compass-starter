@@ -4,12 +4,13 @@
     <p class="subtitle">Plan your future</p>
 
     <button
+      mat-icon-button
       class="close-button"
       (click)="onClose()"
       type="button"
       aria-label="Close long-term goals modal"
     >
-      <span aria-hidden="true">×</span>
+      <mat-icon>close</mat-icon>
     </button>
   </header>
 
@@ -28,6 +29,9 @@
   </section>
 
   <div class="modal-actions">
+    @if (isEdited()) {
+      <span class="edit-message">Unsaved Changes</span>
+    }
     <button class="save-button" (click)="onSave()" type="button" [disabled]="isSaveDisabled() || loading()">
       Save
     </button>
