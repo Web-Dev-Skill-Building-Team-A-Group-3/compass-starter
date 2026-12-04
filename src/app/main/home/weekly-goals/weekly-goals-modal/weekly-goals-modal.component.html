@@ -1,3 +1,36 @@
 <div class="weekly-goals-modal-container">
-  weekly-goals-modal works!
+
+  <header class="modal-header">
+    <h2>Weekly Goals</h2>
+    <button type="button" aria-label="Close weekly goals modal" (click)="dialogRef.close()">
+      ✕
+    </button>
+  </header>
+
+  <div class="goals-list">
+    @for (goal of allGoals.controls; track goal; let i = $index) {
+    @if (!goal.get('_deleted')?.value) {
+    <div class="goal-row">
+      <span>{{ i + 1 }}.</span>
+      <input type="text" placeholder="Enter your goal..." [value]="goal.get('text')?.value ?? ''"
+        (input)="goal.get('text')?.setValue($any($event.target).value)" />
+      <button type="button" (click)="deleteGoal(i)" aria-label="Delete weekly goal">
+        Delete
+      </button>
+    </div>
+    }
+    }
+  </div>
+  <p>Deleting {{ deletedCount }}</p>
+
+  <button type="button" (click)="addGoalToForm(null)">
+    + Add a weekly goal
+  </button>
+
+  <footer class="modal-actions">
+    <button type="button" disabled>
+      Save
+    </button>
+  </footer>
+
 </div>

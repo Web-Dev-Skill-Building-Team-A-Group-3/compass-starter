@@ -14,7 +14,7 @@ import { MatSelect, MatSelectTrigger } from '@angular/material/select';
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { endOfWeek, startOfWeek } from 'src/app/core/utils/time.utils';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormArray, FormBuilder } from '@angular/forms';
+import { FormArray, FormBuilder, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-weekly-goals-modal',
@@ -29,7 +29,7 @@ import { FormArray, FormBuilder } from '@angular/forms';
 export class WeeklyGoalsModalComponent implements OnInit {
   readonly authStore = inject(AuthStore);
 
-  allGoals : FormArray;
+  allGoals: FormArray;
   // --------------- INPUTS AND OUTPUTS ------------------
 
   /** The current signed in user. */
@@ -46,16 +46,30 @@ export class WeeklyGoalsModalComponent implements OnInit {
   async addGoalToForm(goal: Partial<WeeklyGoalInForm> | null) {
     this.allGoals.push(
       this.fb.group({
-        text: [goal?.text??''],
+        text: [goal?.text ?? ''],
         __quarterlyGoalId: [goal?.__quarterlyGoalId ?? null],
         originalText: [goal?.originalText ?? ''],
-        originalOrder: [goal?.originalOrder??''],
-        originalQuarterlyGoalId: [goal?.originalQuarterlyGoalId??''],
+        originalOrder: [goal?.originalOrder ?? ''],
+        originalQuarterlyGoalId: [goal?.originalQuarterlyGoalId ?? ''],
         __weeklyGoalId: [goal?.__weeklyGoalId ?? null],
+        __id: [goal?.__weeklyGoalId ?? null],
         _deleted: [goal?._deleted ?? false],
         _new: [goal?._new ?? true],
       }),
     );
+  }
+  deleteGoal(index: number): void {
+    const goal = this.allGoals.at(index);
+    if (goal.get('_new')?.value) {
+      this.allGoals.removeAt(index);
+    } else {
+      goal.get('_deleted')?.setValue(true);
+    }
+  }
+  get deletedCount(): number {
+    return this.allGoals.controls.filter(
+      goal => goal.get('_deleted')?.value === true
+    ).length;
   }
   // --------------- OTHER -------------------------------
 
