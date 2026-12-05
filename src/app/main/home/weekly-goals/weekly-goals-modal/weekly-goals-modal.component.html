@@ -14,6 +14,23 @@
       <span>{{ i + 1 }}.</span>
       <input type="text" placeholder="Enter your goal..." [value]="goal.get('text')?.value ?? ''"
         (input)="goal.get('text')?.setValue($any($event.target).value)" />
+      <select #goalSelect [value]="goal.get('__quarterlyGoalId')?.value ?? ''"
+        (change)="goal.get('__quarterlyGoalId')?.setValue(goalSelect.value)">
+
+
+        <option value="">Select a hashtag </option>
+
+        @for (quarterlyGoal of data.goalDatas;track $index) {
+        @if (quarterlyGoal.__id){
+        <option [value]="quarterlyGoal.__id">
+          #{{ quarterlyGoal.hashtag?.name ?? 'Unnamed' }}
+        </option>
+        }
+        }
+      </select>
+
+
+
       <button type="button" (click)="deleteGoal(i)" aria-label="Delete weekly goal">
         Delete
       </button>
@@ -28,7 +45,7 @@
   </button>
 
   <footer class="modal-actions">
-    <button type="button" disabled>
+    <button type="button" [disabled]="!canSave || loading()" (click)="saveGoals()">
       Save
     </button>
   </footer>

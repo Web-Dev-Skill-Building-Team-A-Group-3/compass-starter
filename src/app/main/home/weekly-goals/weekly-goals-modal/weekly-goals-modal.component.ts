@@ -71,6 +71,48 @@ export class WeeklyGoalsModalComponent implements OnInit {
       goal => goal.get('_deleted')?.value === true
     ).length;
   }
+
+  // get canSave(): boolean {
+  // return this.allGoals.controls
+  // .filter(goal => !goal.get('_deleted')?.value)
+  // .every(goal => {
+  //  const name = goal.get('text')?.value;
+  //  return typeof name === 'string' && name.trim().length > 0;
+  //  }); //gotta fix soon
+  //}
+  get canSave(): boolean {
+    return this.allGoals.controls
+      .filter(goal => !goal.get('_deleted')?.value)
+      .every(goal => {
+        const name = goal.get('text')?.value;
+        const quarterlyGoalId = goal.get('__quarterlyGoalId')?.value;
+        return (
+          typeof name === 'string' && name.trim().length > 0 && quarterlyGoalId != null && quarterlyGoalId !== ''
+        );
+      });
+  }
+
+
+  async saveGoals(): Promise<void> {
+    if (!this.canSave || this.loading()) {
+      return;
+    }
+    this.loading.set(true);
+    try {
+      await this.data.updateWeeklyGoals(this.allGoals);
+      this.dialogRef.close();
+    } catch (error) {
+      console.error('Failed to save weekly goals:', error);
+    } finally {
+      this.loading.set(false);
+    }
+  }
+  // for this function I used a few examples from google and help from debumble: 
+  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
+  // https://v18.angular.dev/guide/signals
+  // https://v18.material.angular.dev/components/dialog/overview
+
+
   // --------------- OTHER -------------------------------
 
   constructor(
@@ -85,6 +127,7 @@ export class WeeklyGoalsModalComponent implements OnInit {
     public dialogRef: MatDialogRef<WeeklyGoalsModalComponent>,
     private fb: FormBuilder,
   ) {
+    console.log('Quarterly goals:', this.data.goalDatas);
     this.allGoals = this.fb.array([]);
     this.allGoals.clear();
     if (this.data.incompleteGoals.length == 0) {
