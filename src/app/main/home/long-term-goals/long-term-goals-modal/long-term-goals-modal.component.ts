@@ -15,9 +15,9 @@ import { MatButtonModule } from '@angular/material/button';
   animations: LongTermGoalsModalAnimations,
   standalone: true,
   imports: [
-  FormsModule,
-  MatIconModule,
-  MatButtonModule
+    FormsModule,
+    MatIconModule,
+    MatButtonModule,
   ],
 })
 export class LongTermGoalsModalComponent {
@@ -47,8 +47,8 @@ export class LongTermGoalsModalComponent {
   });
 
   isEdited = computed(() => {
-    return((this.data.longTermGoal?.oneYear ?? '') !== this.oneYearGoal().trim() 
-    || (this.data.longTermGoal?.fiveYear ?? '') !== this.fiveYearGoal().trim())
+    return ((this.data.longTermGoal?.oneYear ?? '') !== this.oneYearGoal().trim() ||
+    (this.data.longTermGoal?.fiveYear ?? '') !== this.fiveYearGoal().trim());
   });
 
   // --------------- EVENT HANDLING ----------------------
@@ -68,5 +68,4 @@ export class LongTermGoalsModalComponent {
   // --------------- OTHER -------------------------------
 
   // --------------- LOAD AND CLEANUP --------------------
-
 }
