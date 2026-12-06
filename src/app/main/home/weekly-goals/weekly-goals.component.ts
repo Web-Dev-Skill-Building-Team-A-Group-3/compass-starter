@@ -48,26 +48,27 @@ export class WeeklyGoalsComponent implements OnInit {
   loading: WritableSignal<boolean> = signal(false);
 
   // function to replace the fake hardcoded array for incompleteGoals:
-  incompleteWeeklyGoals: Signal<WeeklyGoalData[]> = computed(()=> {
+  incompleteWeeklyGoals: Signal<WeeklyGoalData[]> = computed(() => {
     const incompleteGoals = this.weeklyGoalStore.selectEntities([
       ['__userId', '==', this.currentUser()?.__id],
       ['completed', '==', false]], { orderBy: 'order' });
 
-    return incompleteGoals.map((goal)=> {
+    return incompleteGoals.map((goal) => {
       const quarterlyGoals = this.quarterlyGoalStore.selectEntity(goal.__quarterlyGoalId);
-      const hashtag = this.hashtagStore.selectEntity(quarterlyGoals?. __hashtagId);
-      return (Object.assign({}, goal, { hashtag: hashtag,
-        quarterGoal: quarterlyGoals }));
+      const hashtag = this.hashtagStore.selectEntity(quarterlyGoals?.__hashtagId);
+      return (Object.assign({}, goal, {
+        hashtag: hashtag,
+        quarterGoal: quarterlyGoals
+      }));
     });
   });
 
-  // function to replace the fake hardcoded text for completed goals:
-  completeWeeklyGoals: Signal<WeeklyGoalData[]> = computed(()=> {
+  completeWeeklyGoals: Signal<WeeklyGoalData[]> = computed(() => {
     const completedGoals = this.weeklyGoalStore.selectEntities(
       [['__userId', '==', this.currentUser()?.__id],
-        ['completed', '==', true]], { orderBy: 'order' });
+      ['completed', '==', true]], { orderBy: 'order' });
 
-    return completedGoals.map((goal)=> {
+    return completedGoals.map((goal) => {
       const quarterlyGoals = this.quarterlyGoalStore.selectEntity(goal.__quarterlyGoalId);
       const hashtag = this.hashtagStore.selectEntity(quarterlyGoals?.__hashtagId);
       return (Object.assign({}, goal, { hashtag: hashtag, quarterGoal: quarterlyGoals }));
@@ -96,12 +97,21 @@ export class WeeklyGoalsComponent implements OnInit {
       data: {
         incompleteGoals: this.incompleteWeeklyGoals(),
         emptyRow: !editClicked,
+        goalDatas: this.quarterlyGoalStore
+          .selectEntities(
+            [['__userId', '==', this.currentUser()?.__id]],
+            {})
+          .map(goal => ({
+            ...goal,
+            hashtag: this.hashtagStore.selectEntity(goal.__hashtagId)
+          })),
 
         updateWeeklyGoals: async (weeklyGoalsFormArray) => {
           try {
             await this.batch.batchWrite(async (batchConfig) => {
               for (const [i, control] of weeklyGoalsFormArray.controls.entries()) {
-                if (!control.value.__id) {
+                if (!control.value.__id) { //HAVE TO FIX LATER
+                  //neW goals added and current deleted and removed
                   await this.addNewGoal(control.value, i, batchConfig);
                 } else if (control.value._deleted) {
                   await this.removeGoal(control.value, batchConfig);
@@ -129,7 +139,7 @@ export class WeeklyGoalsComponent implements OnInit {
   // --------------- OTHER -------------------------------
 
   constructor(
-     private injector: Injector,
+    private injector: Injector,
   ) { }
 
 
@@ -152,8 +162,8 @@ export class WeeklyGoalsComponent implements OnInit {
   /** Updates some goal based off form values */
   async updateGoal(controlValue, i, batchConfig) {
     // text or quarterly goal has changed, general update
-    if (controlValue.originalText !== controlValue.text || controlValue.originalOrder !== i+1 || controlValue.originalQuarterlyGoalId !==
-  controlValue.__quarterlyGoalId) {
+    if (controlValue.originalText !== controlValue.text || controlValue.originalOrder !== i + 1 || controlValue.originalQuarterlyGoalId !==
+      controlValue.__quarterlyGoalId) {
       await this.weeklyGoalStore.update(controlValue.__id, Object.assign({}, {
         __quarterlyGoalId: controlValue.__quarterlyGoalId,
         text: controlValue.text,
