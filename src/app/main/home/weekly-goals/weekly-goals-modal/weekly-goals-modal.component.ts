@@ -72,14 +72,6 @@ export class WeeklyGoalsModalComponent implements OnInit {
     ).length;
   }
 
-  // get canSave(): boolean {
-  // return this.allGoals.controls
-  // .filter(goal => !goal.get('_deleted')?.value)
-  // .every(goal => {
-  //  const name = goal.get('text')?.value;
-  //  return typeof name === 'string' && name.trim().length > 0;
-  //  }); //gotta fix soon
-  //}
   get canSave(): boolean {
     return this.allGoals.controls
       .filter(goal => !goal.get('_deleted')?.value)

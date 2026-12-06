@@ -63,7 +63,6 @@ export class WeeklyGoalsComponent implements OnInit {
     });
   });
 
-  // function to replace the fake hardcoded text for completed goals:
   completeWeeklyGoals: Signal<WeeklyGoalData[]> = computed(() => {
     const completedGoals = this.weeklyGoalStore.selectEntities(
       [['__userId', '==', this.currentUser()?.__id],
